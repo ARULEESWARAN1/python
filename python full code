@@ -1,0 +1,230 @@
+# ==============================
+#   PYTHON FULL COURSE
+# ==============================
+
+# ------------------------------
+# 1. BASICS
+# ------------------------------
+
+# Print Function
+print("Hello, World!")   # Output: Hello, World!
+
+# Variables & Data Types
+name = "Alice"           # String
+age = 21                 # Integer
+height = 5.6             # Float
+is_student = True        # Boolean
+
+print(name, age, height, is_student)
+
+# Type Casting
+num_str = "100"
+num_int = int(num_str)   # Convert string to integer
+print(num_int + 50)      # Output: 150
+
+# Operators
+a, b = 10, 3
+print(a + b)   # Addition
+print(a - b)   # Subtraction
+print(a * b)   # Multiplication
+print(a / b)   # Division
+print(a % b)   # Modulus
+print(a ** b)  # Exponentiation
+
+
+# ------------------------------
+# 2. CONTROL FLOW
+# ------------------------------
+
+# If-Else
+marks = 85
+if marks >= 90:
+    print("Grade: A")
+elif marks >= 75:
+    print("Grade: B")
+else:
+    print("Grade: C")
+
+# Loops
+for i in range(5):   # 0 to 4
+    print("Loop:", i)
+
+# While loop
+count = 0
+while count < 3:
+    print("Counting:", count)
+    count += 1
+
+# Break & Continue
+for num in range(1, 6):
+    if num == 3:
+        continue   # Skip 3
+    if num == 5:
+        break      # Stop loop
+    print("Number:", num)
+
+
+# ------------------------------
+# 3. DATA STRUCTURES
+# ------------------------------
+
+# Strings
+s = "Python"
+print(s.upper())     # PYTHON
+print(s.lower())     # python
+print(s[0:3])        # Pyt (slicing)
+
+# Lists
+fruits = ["apple", "banana", "cherry"]
+fruits.append("orange")
+print(fruits)
+
+# Tuples (immutable)
+coordinates = (10, 20)
+print(coordinates)
+
+# Sets (unique values)
+nums = {1, 2, 2, 3}
+print(nums)   # {1, 2, 3}
+
+# Dictionaries (key-value pairs)
+student = {"name": "Bob", "age": 20}
+print(student["name"])
+student["age"] = 21
+print(student)
+
+
+# ------------------------------
+# 4. FUNCTIONS & MODULES
+# ------------------------------
+
+# Function
+def greet(person):
+    return f"Hello, {person}"
+
+print(greet("Alice"))
+
+# Lambda Function
+square = lambda x: x * x
+print(square(5))  # 25
+
+# Import Module
+import math
+print(math.sqrt(16))   # 4.0
+
+
+# ------------------------------
+# 5. OOP (Object-Oriented Programming)
+# ------------------------------
+
+class Student:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+    
+    def display(self):
+        print(f"Student: {self.name}, Grade: {self.grade}")
+
+s1 = Student("Alice", "A")
+s1.display()
+
+# Inheritance
+class CollegeStudent(Student):
+    def __init__(self, name, grade, major):
+        super().__init__(name, grade)
+        self.major = major
+    
+    def display(self):
+        print(f"College Student: {self.name}, Grade: {self.grade}, Major: {self.major}")
+
+c1 = CollegeStudent("Bob", "B", "CS")
+c1.display()
+
+
+# ------------------------------
+# 6. FILE HANDLING
+# ------------------------------
+
+# Write to a file
+with open("example.txt", "w") as f:
+    f.write("Hello File!")
+
+# Read from a file
+with open("example.txt", "r") as f:
+    print(f.read())
+
+
+# ------------------------------
+# 7. EXCEPTION HANDLING
+# ------------------------------
+
+try:
+    x = int("abc")   # Error
+except ValueError:
+    print("Conversion error!")
+finally:
+    print("Done")
+
+
+# ------------------------------
+# 8. ADVANCED TOPICS
+# ------------------------------
+
+# List Comprehension
+squares = [x*x for x in range(5)]
+print(squares)
+
+# Generators
+def countdown(n):
+    while n > 0:
+        yield n
+        n -= 1
+
+for val in countdown(3):
+    print(val)
+
+# Decorators
+def decorator(func):
+    def wrapper():
+        print("Before function")
+        func()
+        print("After function")
+    return wrapper
+
+@decorator
+def hello():
+    print("Hello World")
+
+hello()
+
+
+# ------------------------------
+# 9. LIBRARIES (Mini Examples)
+# ------------------------------
+
+import random
+print(random.randint(1, 10))  # Random number
+
+import datetime
+print(datetime.datetime.now())
+
+import re
+pattern = re.search("world", "hello world")
+print(pattern.group())
+
+
+# ------------------------------
+# 10. PROJECT IDEA (CAPSTONE)
+# ------------------------------
+# Example: Student Average Calculator
+
+class StudentMarks:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+    
+    def average(self):
+        return sum(self.marks) / len(self.marks)
+
+s = StudentMarks("Alice", [90, 85, 78])
+print(f"{s.name}'s Average Marks:", s.average())
